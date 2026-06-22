@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pig Locator Demo</title>
+    <link rel="stylesheet" href="./static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Pig Position Detection</p>
+            <h1>Pig Locator Demo</h1>
+          </div>
+          <button id="sampleButton" class="ghost-button" type="button">Create sample image</button>
+        </header>
+
+        <div class="tool-grid">
+          <form id="uploadForm" class="upload-panel">
+            <label id="dropZone" class="drop-zone" for="fileInput">
+              <span class="upload-icon">+</span>
+              <span class="drop-title">Upload an image</span>
+              <span class="drop-copy">JPG, PNG, WEBP, BMP. Runs fully in your browser.</span>
+              <input id="fileInput" name="file" type="file" accept="image/*" />
+            </label>
+            <button id="detectButton" class="primary-button" type="submit" disabled>Detect pigs</button>
+          </form>
+
+          <aside class="results-panel">
+            <div class="metric">
+              <span>Detections</span>
+              <strong id="countValue">0</strong>
+            </div>
+            <div class="metric">
+              <span>Mode</span>
+              <strong id="modeValue">Waiting for image</strong>
+            </div>
+            <p id="statusText" class="status-text">Choose an image, then run detection locally.</p>
+            <div id="detectionList" class="detection-list"></div>
+          </aside>
+        </div>
+
+        <section class="canvas-panel">
+          <div id="emptyState" class="empty-state">Preview and detection boxes will appear here.</div>
+          <canvas id="resultCanvas"></canvas>
+        </section>
+      </section>
+    </main>
+
+    <script src="./static/app.js"></script>
+  </body>
+</html>
